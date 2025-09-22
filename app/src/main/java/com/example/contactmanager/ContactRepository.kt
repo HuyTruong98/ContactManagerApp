@@ -8,5 +8,5 @@ class ContactRepository(context: Context) {
 
     fun getAllContacts(): List<Contact> = dao.getAllContacts()
 
-    fun addContact(contact: Contact) = dao.insertContact(contact)
+    fun insertContact(contact: Contact) = dao.insertContact(contact)
 }

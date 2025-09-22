@@ -1,5 +1,7 @@
 package com.example.contactmanager
 
+import android.content.Intent
+import android.widget.ImageButton
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,6 +23,20 @@ class MainActivity : AppCompatActivity() {
         contactRepo = ContactRepository(this)
 
         val contacts = contactRepo.getAllContacts().toMutableList()
+        adapter = ContactAdapter(contacts)
+        recyclerView.adapter = adapter
+
+        val btnAddContact = findViewById<ImageButton>(R.id.btnAddContact)
+        btnAddContact.setOnClickListener {
+            val intent = Intent(this, AddContactActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // reload dữ liệu sau khi thêm mới
+        val contacts = contactRepo.getAllContacts()
         adapter = ContactAdapter(contacts)
         recyclerView.adapter = adapter
     }
