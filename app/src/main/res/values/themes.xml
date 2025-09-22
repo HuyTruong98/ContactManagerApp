@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Thay parent từ Material3 thành AppCompat -->
+    <style name="Theme.ContactManager" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/black</item>
+        <!-- Text trong status bar (trắng/đen) -->
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- Bạn có thể tuỳ chỉnh màu sắc ở đây -->
+    </style>
+</resources>
