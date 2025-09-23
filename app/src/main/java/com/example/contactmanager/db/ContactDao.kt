@@ -82,6 +82,16 @@ class ContactDao(context: Context) {
         db.close()
         return contact
     }
+    fun deleteContact(id: Int): Int {
+        val db = dbHelper.writableDatabase
+        val rows = db.delete(
+            DatabaseConstants.TABLE_CONTACTS,
+            "${DatabaseConstants.COLUMN_ID} = ?",
+            arrayOf(id.toString())
+        )
+        db.close()
+        return rows
+    }
 
     fun updateContact(contact: Contact): Int {
         val db = dbHelper.writableDatabase
@@ -99,4 +109,6 @@ class ContactDao(context: Context) {
         db.close()
         return rows
     }
+
+
 }
