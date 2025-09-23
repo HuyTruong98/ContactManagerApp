@@ -16,4 +16,6 @@ class ContactRepository(context: Context) {
     fun getContactById(id: Int): Contact? = dao.getContactById(id)
 
     fun updateContact(contact: Contact): Int = dao.updateContact(contact)
+
+    fun deleteContact(id: Int)  = dao.deleteContact(id);
 }
