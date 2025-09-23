@@ -13,7 +13,8 @@ class DatabaseHelper(context: Context) :
             CREATE TABLE ${DatabaseConstants.TABLE_CONTACTS} (
                 ${DatabaseConstants.COLUMN_ID} INTEGER PRIMARY KEY AUTOINCREMENT,
                 ${DatabaseConstants.COLUMN_NAME} TEXT NOT NULL,
-                ${DatabaseConstants.COLUMN_PHONE} TEXT NOT NULL
+                ${DatabaseConstants.COLUMN_PHONE} TEXT NOT NULL,
+                ${DatabaseConstants.COLUMN_NOTE} TEXT NOT NULL
             );
         """.trimIndent()
         db.execSQL(createTable)

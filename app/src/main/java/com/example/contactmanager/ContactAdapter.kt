@@ -7,7 +7,10 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class ContactAdapter(private val contacts: List<Contact>) :
+class ContactAdapter(
+    private val contacts: List<Contact>,
+    private val onItemClick: (Contact) -> Unit
+) :
     RecyclerView.Adapter<ContactAdapter.ContactViewHolder>() {
 
     class ContactViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -36,6 +39,10 @@ class ContactAdapter(private val contacts: List<Contact>) :
 
         // Hide divider for last item
         holder.divider.visibility = if (position == contacts.size - 1) View.GONE else View.VISIBLE
+
+        holder.itemView.setOnClickListener {
+            onItemClick(contact)
+        }
     }
 
     override fun getItemCount(): Int = contacts.size
